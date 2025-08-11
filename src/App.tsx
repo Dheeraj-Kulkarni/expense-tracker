@@ -1,35 +1,85 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
+import ExpenseList from "./components/ExpenseList";
+import ExpenseFilter from "./components/ExpenseFilter";
+import ExpenseForm from "./components/ExpenseForm";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [expenses, setExpenses] = useState([
+    {
+      id: 1,
+      description: "Coffee",
+      amount: 3.5,
+      category: "Food",
+    },
+    {
+      id: 2,
+      description: "Bus Ticket",
+      amount: 2.75,
+      category: "Transport",
+    },
+    {
+      id: 3,
+      description: "Book",
+      amount: 15.0,
+      category: "Education",
+    },
+    {
+      id: 4,
+      description: "Dinner",
+      amount: 20.0,
+      category: "Food",
+    },
+  ]);
+  const visibleExpenses = selectedCategory
+    ? expenses.filter((expense) => expense.category === selectedCategory)
+    : expenses;
 
+  // Removed duplicate setExpenses function to avoid naming conflict with useState setter
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      {/* <div className="container"> */}
+      <div className="row">
+        <div className="col-xxl-6">
+          <div
+            className=" card p-3 shadow"
+            style={{ height: "509px", maxHeight: "509px" }}
+          >
+            <h1 className="mt-2">Expense Tracker</h1>
+            <ExpenseForm
+              onSubmit={(expense) =>
+                setExpenses([
+                  ...expenses,
+                  { ...expense, id: expenses.length + 1 },
+                ])
+              }
+            />
+          </div>
+        </div>
+
+        <div className="col-xxl-6">
+          <div
+            className="card shadow p-3 "
+            style={{ height: "509px", maxHeight: "509px" }}
+          >
+            <div className="w-50">
+              <ExpenseFilter
+                onFilterChange={(category) => setSelectedCategory(category)}
+              />
+            </div>
+            <ExpenseList
+              expenses={visibleExpenses}
+              onDelete={(id) =>
+                setExpenses(expenses.filter((e) => e.id !== id))
+              }
+            />
+          </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      {/* </div> */}
     </>
-  )
+  );
 }
 
-export default App
+export default App;
