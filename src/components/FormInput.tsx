@@ -1,4 +1,5 @@
 import { useEffect, useId } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 interface Props {
   label: string;
@@ -13,8 +14,8 @@ export default function FormInput({
   register,
   errors,
 }: Props) {
-
   const inputId = useId();
+  const { theme } = useTheme();
 
   useEffect(() => {
     console.log("FormInput Component Update.");
@@ -22,6 +23,7 @@ export default function FormInput({
 
   return (
     <div className="mb-3">
+      <p>{theme}</p>
       <label htmlFor={inputId} className="form-label">
         {label}
       </label>

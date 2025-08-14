@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useState } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 interface Props {
   name: string;
@@ -33,7 +34,8 @@ export default function Demo(props: Props) {
     throw Error("Unknown action.");
   };
 
-//   let [count, setCount] = useState(0);
+  //   let [count, setCount] = useState(0);
+  const { toggleTheme } = useTheme();
   const [state, dispacth] = useReducer(myReducer, { age: 0, count: 0 });
 
   return (
@@ -44,7 +46,7 @@ export default function Demo(props: Props) {
         <button
           onClick={() => {
             console.log("Increment --");
-            dispacth({type: "increment_count", payload: 10});
+            dispacth({ type: "increment_count", payload: 10 });
           }}
         >
           Increase Count {state.count}
@@ -52,10 +54,18 @@ export default function Demo(props: Props) {
         <button
           onClick={() => {
             console.log("Increment --");
-            dispacth({ type: "incremented_age"});
+            dispacth({ type: "incremented_age" });
           }}
         >
           Increase Age {state.age}
+        </button>
+        <button
+          onClick={() => {
+            console.log("Increment --");
+            toggleTheme();
+          }}
+        >
+          Toggle Theme
         </button>
       </div>
       <div>{props.children}</div>
