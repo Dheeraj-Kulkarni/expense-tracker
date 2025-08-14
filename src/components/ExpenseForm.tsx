@@ -2,6 +2,8 @@ import { z } from "zod";
 import categories from "../categories";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import FormInput from "./FormInput";
+import { useEffect } from "react";
 
 interface ExpenseFormProps {
   onSubmit: (data: ExpenseFormdata) => void;
@@ -29,6 +31,21 @@ const ExpenseForm = ({ onSubmit }: ExpenseFormProps) => {
     mode: "onBlur",
   });
 
+  useEffect(() => {
+    console.log("Component Init.");
+  }, []);
+
+  useEffect(() => {
+    console.log("Component Update.");
+  }, [errors.description]);
+
+  useEffect(() => {
+    return () => {
+      console.log("Component Unmount.");
+      // Cleanup logic if needed
+    }
+  }, []);
+
   return (
     <>
       <form
@@ -37,34 +54,18 @@ const ExpenseForm = ({ onSubmit }: ExpenseFormProps) => {
           reset(); // Reset the form after submission
         })}
       >
-        <div className="mb-3">
-          <label htmlFor="description" className="form-label">
-            Description
-          </label>
-          <input
-            {...register("description")}
-            id="description"
-            type="text"
-            className="form-control"
-          />
-          {errors.description && (
-            <div className="text-danger mt-1">{errors.description.message}</div>
-          )}
-        </div>
-        <div className="mb-3">
-          <label htmlFor="amount" className="form-label">
-            Amount
-          </label>
-          <input
-            {...register("amount", { valueAsNumber: true })}
-            id="amount"
-            type="number"
-            className="form-control"
-          />
-          {errors.amount && (
-            <div className="text-danger mt-1">{errors.amount.message}</div>
-          )}
-        </div>
+        <FormInput
+          type="text"
+          label="Description"
+          register={() => register("description")}
+          errors={errors.description ? errors.description.message : ""}
+        />
+        <FormInput
+          type="number"
+          label="Amount"
+          register={() => register("amount", { valueAsNumber: true })}
+          errors={errors.amount ? errors.amount.message : ""}
+        />
         <div className="mb-3">
           <label htmlFor="category" className="form-label">
             Category

@@ -3,6 +3,7 @@ import "./App.css";
 import ExpenseList from "./components/ExpenseList";
 import ExpenseFilter from "./components/ExpenseFilter";
 import ExpenseForm from "./components/ExpenseForm";
+import Demo from "./components/Demo";
 
 function App() {
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -36,10 +37,17 @@ function App() {
     ? expenses.filter((expense) => expense.category === selectedCategory)
     : expenses;
 
+  const name = "Noor !!!";
+  const [hideEle, setHideEle] = useState(false);
+
+  const handleDemoEvent = (name: string) => {console.log(name); setHideEle(!hideEle)};
+
   // Removed duplicate setExpenses function to avoid naming conflict with useState setter
   return (
     <>
-      {/* <div className="container"> */}
+      <Demo name={name} demoEvent={handleDemoEvent}>
+        <p>This is passed from parent</p>
+      </Demo>
       <div className="row">
         <div className="col-xxl-6">
           <div
@@ -47,14 +55,14 @@ function App() {
             style={{ height: "509px", maxHeight: "509px" }}
           >
             <h1 className="mt-2">Expense Tracker</h1>
-            <ExpenseForm
+            {!hideEle && <ExpenseForm
               onSubmit={(expense) =>
                 setExpenses([
                   ...expenses,
                   { ...expense, id: expenses.length + 1 },
                 ])
               }
-            />
+            />}
           </div>
         </div>
 
